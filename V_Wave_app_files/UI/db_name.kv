@@ -1,0 +1,29 @@
+<GetDatabaseName@BoxLayout>:
+    padding : 5
+    spacing : 10
+    size_hint_y : None
+    height : self.minimum_height
+    orientation : 'vertical'
+
+
+    MDCard:
+        elevation : 2
+        padding : 40
+        spacing : 40
+        size_hint_y : None
+        height : self.minimum_height
+        orientation : 'vertical'
+
+        MDLabel:
+            text : 'Enter the name of the election'
+
+        MDLabel:
+            text : 'Note that, this name will be used to create the database file'
+
+        MDTextField:
+            id : database_name
+            hint_text : 'Election Name (eg. Student Council 2025)'
+            icon_right : 'ballot-outline'
+            helper_text : root.error_text
+            helper_text_mode : 'on_error'
+            multiline : False

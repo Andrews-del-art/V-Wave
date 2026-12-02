@@ -1,0 +1,14 @@
+<NomineeScreen>:
+    name:'nominee'
+
+    BoxLayout:
+        orientation:'vertical'
+
+        MDTopAppBar:
+            title: 'Nominee Portal'
+            left_action_items: [['arrow-left', lambda x: app.switch_tab('admin','right')]]
+            right_action_items: [['arrow-right', lambda x: app.switch_tab('voting_login','left')]]
+
+        MDLabel:
+            title: 'Nominee Portal still under construction'
+            halign: 'center'

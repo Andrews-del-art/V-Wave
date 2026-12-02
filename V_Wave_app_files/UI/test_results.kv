@@ -1,0 +1,212 @@
+#:kivy 2.0
+
+<ElectionResultsApp>:
+    canvas.before:
+        Color:
+            rgba: 0.95, 0.95, 0.97, 1
+        Rectangle:
+            size: self.size
+            pos: self.pos
+
+<CandidateCard>:
+    canvas.before:
+        Color:
+            rgba: 1, 1, 1, 1
+        RoundedRectangle:
+            size: self.size
+            pos: self.pos
+            radius: [16, 16, 16, 16]
+        Color:
+            rgba: 0, 0, 0, 0.1
+        Line:
+            rounded_rectangle: self.x, self.y, self.width, self.height, 16
+            width: 1
+
+<CategoryResultsScreen>:
+    canvas.before:
+        Color:
+            rgba: 0.95, 0.95, 0.97, 1
+        Rectangle:
+            size: self.size
+            pos: self.pos
+
+<OverviewScreen>:
+    canvas.before:
+        Color:
+            rgba: 0.95, 0.95, 0.97, 1
+        Rectangle:
+            size: self.size
+            pos: self.pos
+
+# Custom styling for cards
+<MDCard>:
+    canvas.before:
+        Color:
+            rgba: 1, 1, 1, 1
+        RoundedRectangle:
+            size: self.size
+            pos: self.pos
+            radius: self.radius if self.radius else [0, 0, 0, 0]
+    canvas.after:
+        Color:
+            rgba: 0, 0, 0, 0.05
+        Line:
+            rounded_rectangle: self.x, self.y, self.width, self.height, self.radius[0] if self.radius else 0
+            width: 1
+
+# Enhanced toolbar styling
+<MDTopAppBar>:
+    canvas.before:
+        Color:
+            rgba: app.theme_cls.primary_color
+        Rectangle:
+            size: self.size
+            pos: self.pos
+        Color:
+            rgba: 0, 0, 0, 0.2
+        Rectangle:
+            size: self.width, 2
+            pos: self.x, self.y - 2
+
+# Progress bar styling
+<MDProgressBar>:
+    canvas.before:
+        Color:
+            rgba: 0.9, 0.9, 0.9, 1
+        RoundedRectangle:
+            size: self.size
+            pos: self.pos
+            radius: [4, 4, 4, 4]
+
+# Label enhancements
+<MDLabel>:
+    text_size: self.width, None
+    halign: "left"
+    valign: "middle"
+
+# Button hover effects (if using desktop)
+<MDRaisedButton>:
+    canvas.before:
+        Color:
+            rgba: self.md_bg_color if self.md_bg_color else app.theme_cls.primary_color
+        RoundedRectangle:
+            size: self.size
+            pos: self.pos
+            radius: [8, 8, 8, 8]
+
+<MDIconButton>:
+    canvas.before:
+        Color:
+            rgba: self.theme_icon_color if self.theme_icon_color else app.theme_cls.primary_color
+        Ellipse:
+            size: 0, 0  # Hidden by default
+            pos: self.center_x - 0, self.center_y - 0
+
+# Scroll view enhancements
+<MDScrollView>:
+    canvas.before:
+        Color:
+            rgba: 0, 0, 0, 0
+        Rectangle:
+            size: self.size
+            pos: self.pos
+    bar_width: 4
+    bar_color: app.theme_cls.primary_color[:3] + [0.5]
+    bar_inactive_color: [0.7, 0.7, 0.7, 0.3]
+
+# Grid layout spacing
+<MDGridLayout>:
+    spacing: dp(12)
+
+# Box layout enhancements
+<MDBoxLayout>:
+    canvas.before:
+        Color:
+            rgba: 0, 0, 0, 0
+        Rectangle:
+            size: self.size
+            pos: self.pos
+
+# Animation and transition rules
+<Screen>:
+    canvas.before:
+        Color:
+            rgba: 0.98, 0.98, 0.99, 1
+        Rectangle:
+            size: self.size
+            pos: self.pos
+
+# Custom loading indicator (if needed)
+<LoadingCard@MDCard>:
+    padding: dp(20)
+    size_hint_y: None
+    height: dp(100)
+    elevation: 4
+    radius: [12]
+    
+    MDBoxLayout:
+        orientation: "horizontal"
+        spacing: dp(16)
+        
+        MDSpinner:
+            size_hint: None, None
+            size: dp(32), dp(32)
+            active: True
+            
+        MDLabel:
+            text: "Loading results..."
+            theme_text_color: "Secondary"
+            font_style: "Body1"
+
+# Winner badge styling
+<WinnerBadge@MDIconButton>:
+    icon: "crown"
+    theme_icon_color: "Custom"
+    icon_color: [1, 0.8, 0, 1]
+    canvas.before:
+        Color:
+            rgba: 1, 0.8, 0, 0.2
+        Ellipse:
+            size: self.size
+            pos: self.pos
+
+# Stats card enhancement
+<StatsCard@MDCard>:
+    padding: dp(16)
+    elevation: 6
+    radius: [12]
+    canvas.before:
+        Color:
+            rgba: 0.9, 0.95, 1, 0.3
+        RoundedRectangle:
+            size: self.size
+            pos: self.pos
+            radius: [12, 12, 12, 12]
+
+# Candidate image placeholder (for future use)
+<CandidateImage@Widget>:
+    canvas.before:
+        Color:
+            rgba: 0.8, 0.8, 0.8, 1
+        RoundedRectangle:
+            size: self.size
+            pos: self.pos
+            radius: [self.height / 2, self.height / 2, self.height / 2, self.height / 2]
+        Color:
+            rgba: 0.6, 0.6, 0.6, 1
+        Line:
+            rounded_rectangle: self.x, self.y, self.width, self.height, self.height / 2
+            width: 1
+
+# Responsive design rules
+<ResponsiveGrid@MDGridLayout>:
+    cols: 2 if self.width > dp(600) else 1
+    adaptive_height: True
+    spacing: dp(16)
+
+# Dark mode support (optional)
+<DarkCard@MDCard>:
+    md_bg_color: [0.1, 0.1, 0.1, 1] if app.theme_cls.theme_style == "Dark" else [1, 1, 1, 1]
+    
+<DarkLabel@MDLabel>:
+    theme_text_color: "Primary" if app.theme_cls.theme_style == "Dark" else "Primary"

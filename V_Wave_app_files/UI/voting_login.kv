@@ -1,0 +1,152 @@
+<VotingLoginScreen>:
+    name: 'voting_login'
+
+    BoxLayout:
+        orientation: 'vertical'        
+        canvas.before:
+            Rectangle:
+                source: 'asserts/voting_bg.jpg'  # Add a voting background image
+                size: self.size
+                pos: self.pos
+
+        # Top bar
+        MDTopAppBar:
+            title: 'Voter Login Portal'
+            left_action_items: [['arrow-left', lambda x: app.switch_tab('nominee','right')]]
+            md_bg_color: [0.2, 0.4, 0.8, 1]
+
+        # Main content
+        BoxLayout:
+            orientation: 'horizontal'
+            padding: [40, 40]
+            spacing: 40
+
+            # Left side - Welcome message and instructions
+            BoxLayout:
+                orientation: 'vertical'
+                size_hint_x: 0.6
+                spacing: 20
+
+                MDCard:
+                    elevation: 3
+                    radius: [15]
+                    md_bg_color: [1, 1, 1, 0.9]
+                    padding: [30, 30]
+                    
+                    BoxLayout:
+                        orientation: 'vertical'
+                        spacing: 20
+                        
+                        MDLabel:
+                            text: "Welcome to V-WAVE Election"
+                            font_style: "H4"
+                            theme_text_color: "Custom"
+                            text_color: [0.2, 0.4, 0.8, 1]
+                            halign: 'left'
+                            size_hint_y: None
+                            height: self.texture_size[1]
+                        
+                        MDLabel:
+                            text: "Instructions for Voting:"
+                            font_style: "H6"
+                            theme_text_color: "Custom"
+                            text_color: [0.3, 0.3, 0.3, 1]
+                            halign: 'left'
+                            size_hint_y: None
+                            height: self.texture_size[1]
+                        
+                        MDLabel:
+                            text: "1. Enter your Voter ID and PIN below\n2. Select one candidate from each category\n3. Review your choices carefully\n4. Submit your vote to complete the process\n\nNote: You can only vote once per election."
+                            theme_text_color: "Custom"
+                            text_color: [0.4, 0.4, 0.4, 1]
+                            halign: 'left'
+                            text_size: self.width, None
+                            markup: True
+
+            # Right side - Login form
+            BoxLayout:
+                orientation: 'vertical'
+                size_hint_x: 0.4
+                spacing: 10
+
+                Widget:
+                    size_hint_y: 0.2
+
+                MDCard:
+                    elevation: 4
+                    radius: [20]
+                    md_bg_color: [1, 1, 1, 0.95]
+                    size_hint_y: None
+                    height: '380dp'
+                    padding: [30, 40]
+                    
+                    BoxLayout:
+                        orientation: 'vertical'
+                        spacing: 25
+                        padding:10
+                        
+                        # Logo/Icon
+                        MDIcon:
+                            icon: 'vote'
+                            font_size: '80dp'
+                            theme_icon_color: 'Custom'
+                            icon_color: [0.2, 0.4, 0.8, 1]
+                            halign: 'center'
+                            size_hint_y: None
+                            height: '70dp'
+                        
+                        MDLabel:
+                            text: "Voter Login"
+                            font_style: "H5"
+                            theme_text_color: "Custom"
+                            text_color: [0.2, 0.4, 0.8, 1]
+                            halign: 'center'
+                            size_hint_y: None
+                            height: self.texture_size[1]
+                        
+                        # Input fields
+                        MDTextField:
+                            id: voter_id
+                            hint_text: "Enter Voter ID"
+                            mode: "line"
+                            icon_right: "account-card"
+                            helper_text: "Your unique voter identification"
+                            helper_text_mode: "on_focus"
+                            required: True
+                            multiline: False
+                            max_text_length: 10
+                        
+                        MDTextField:
+                            id: voter_pin
+                            hint_text: "Enter 4-digit PIN"
+                            mode: "line"
+                            icon_right: "lock"
+                            password: True
+                            helper_text: "Your secret PIN"
+                            helper_text_mode: "on_focus"
+                            required: True
+                            multiline: False
+                            #input_filter: "int"
+                            max_text_length: 4
+                        
+                        # Login button
+                        MDRaisedButton:
+                            id: login_button
+                            text: "LOGIN TO VOTE"
+                            size_hint_y: None
+                            height: '50dp'
+                            md_bg_color: [0.2, 0.4, 0.8, 1]
+                            on_release: root.validate_voter_login()
+                        
+                        # Help text
+                        MDLabel:
+                            text: "Need help? Contact election officials"
+                            theme_text_color: "Custom"
+                            text_color: [0.6, 0.6, 0.6, 1]
+                            font_size: '12sp'
+                            halign: 'center'
+                            size_hint_y: None
+                            height: self.texture_size[1]
+
+                Widget:
+                    size_hint_y: 0.2

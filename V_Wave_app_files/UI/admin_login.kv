@@ -1,0 +1,86 @@
+<AdminLoginScreen>:
+    name: 'admin'
+
+    BoxLayout:
+        orientation: 'vertical'
+
+        canvas.before:
+            Rectangle:
+                source : 'asserts/bg_image.jpg'
+                size : self.size
+                pos : self.pos         
+              
+
+        MDTopAppBar:
+            title: 'Admin Portal'
+            #left_action_items : [['menu', lambda x: app.switch_tab('voting')]]
+            right_action_items : [['arrow-right', lambda x: app.switch_tab('nominee','left')]]
+        
+        BoxLayout:
+            padding: [50, 50, 50, 50]
+            spacing: 10
+            orientation: 'vertical'    
+
+            # Logo image (centered)
+            BoxLayout:
+                orientation: 'vertical'
+                spacing:10
+                size_hint: (1,1)
+                pos_hint:{'center_x':0.5,'center_y':0.5}
+                Image:
+                    id: logo
+                    source: 'asserts/logo.png'
+                    size_hint: None, None
+                    size: "170dp", "170dp"
+                    
+
+                # Glowing label at the center of the screen
+                MDLabel:
+                    id: admin_label
+                    text: "Admin Login"
+                    valign: 'center'
+                    halign: 'center'
+                    font_style: "H2"
+                    theme_text_color: "Custom"
+                    text_color: [0.6, 0.6, 0.7, 1]
+                    font_size: "50sp"
+                   
+                    
+
+                        
+                
+
+            # Login fields (bottom right)
+            FloatLayout:
+                size_hint : (1,1)
+                BoxLayout:
+                    size_hint: None,None
+                    orientation: 'vertical'
+                    spacing: 10
+                    size: '250dp','150dp'
+                    pos_hint:{'right':1.05,'bottom':1}
+
+                    MDTextField:
+                        id: username
+                        hint_text: "Username"
+                        size_hint_x: None
+                        width: "250dp"
+                        mode : "rectangle"
+                        icon_right : "account"
+                        multiline : False
+
+                    MDTextField:
+                        id: password
+                        hint_text: "Password"
+                        size_hint_x: None
+                        width: '250dp'
+                        password: True
+                        mode : "rectangle"
+                        icon_right : "lock"
+                        multiline : False
+
+                    MDRaisedButton:
+                        text: "Login"
+                        size_hint: None, None
+                        width: '250dp'
+                        on_press: app.btn_click()

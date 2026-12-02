@@ -1,0 +1,253 @@
+<AdminPortalScreen>:
+    name : 'admin_portal'
+
+    BoxLayout:
+        orientation:'vertical'
+        spacing: 10
+        
+        MDCard:
+            elevation : 1.5
+            size_hint_y: 0.15
+            padding: 10
+            spacing:5
+
+            BoxLayout:
+                size_hint_y : 0.1
+                padding : 10
+                spacing: 10
+
+                MDLabel:
+                    id: address_label
+                    text: root.election_name
+                    font_size: 24
+                    bold: True
+                    theme_text_color: 'Custom'
+                    text_color: [0.6,0.6,0.7,1]
+                
+                MDRaisedButton:
+                    text : 'Log out'
+                    theme_text_color : 'Custom'
+                    text_color : 1,0,0,1
+                    on_release : root.logout()
+
+                MDRaisedButton:
+                    text:'Clear all data!'
+                    on_release: root.clear_all_data()
+
+                MDRaisedButton:
+                    text: 'Launch Vote'
+                    on_release: root.launch_vote()
+
+        BoxLayout:
+            orientation: 'horizontal'
+
+            MDCard:
+                elevation: 1.5
+                size_hint_x:0.6
+                padding: 10
+                spacing:5
+                halign: 'middle'
+
+                BoxLayout:
+                    orientation:'vertical'
+                    size_hint_x : 0.4
+                    size_hint_y : 0.4
+                    padding : 10
+                    spacing : 10
+
+                    BoxLayout:
+                        size_hint_y:0.1
+                        spacing : 5
+
+                        MDTextField:
+                            id: category_input
+                            hint_text: 'Enter category name...'
+                            helper_text: ''
+                            helper_text_mode: "on_error"
+                            color_mode: 'custom'
+                            line_color_normal: app.theme_cls.primary_color
+                            line_color_focus: app.theme_cls.primary_color
+                            line_color_error: 1,0,0,1
+                            text_color_error: 1,0,0,1
+
+
+                        MDRaisedButton:
+                            text: 'Save'
+                            on_release: root.save_category(category_input.text)
+
+                    BoxLayout:
+                        orientation: 'horizontal'
+
+                        MDRaisedButton:
+                            id : dropdown_widget
+                            text : root.category
+                            on_release:  root.update_dropdown()
+                        MDIconButton:
+                            id: delete_button
+                            icon: 'delete'
+                            theme_text_color: 'Error'
+                            on_release: root.deleting_category()
+                            opacity: 0
+                    MDFloatingActionButton:
+                        id : add_nominee_button
+                        opacity : 0
+                        icon : 'plus'
+                        on_release: root.show_nominee_popup(1)
+                    
+
+            ScrollView:
+                id : scrollview
+                BoxLayout:
+                    id : person
+                    orientation : 'vertical'
+                    spacing : 20
+                    padding : 10
+                    size_hint_y : None
+                    height : self.minimum_height
+
+                    
+
+<dropdown_view@MDBoxLayout>:
+    orientation: 'horizontal'
+    size_hint_y:None
+    height:dp(48)
+    padding: dp(10), 0
+    spacing: dp(10)
+    text:''
+
+    MDLabel:
+        id: dropdown_cat_name
+        text: root.text
+        halign: 'left'
+        valign: 'middle'
+        size_hint_x : 1
+        theme_text_color: 'Primary'        
+
+    MDIconButton:
+        icon: 'delete'
+        theme_text_color: 'Error'
+        on_release: root.deleting_category(cattxtfield)
+
+
+<DeleteCatMenu@BoxLayout>:
+    orientation: 'vertical'
+    halign: 'left'
+    spacing : 35
+    padding : 10
+    size_hint_y : None
+    height : self.minimum_height
+    
+    MDLabel:
+        id : edit_menu_title
+        text : 'Confirm Delete'
+        theme_text_color : 'Custom'
+        font_style : 'H6'
+        text_color : 1,0,0,1
+
+    MDLabel:
+        text : 'Are you sure you wanna delete this category?'
+        bold : True
+    MDLabel:
+        text : 'All nominees under this category will also be deleted!!'
+        font_style : 'Subtitle2'
+
+    MDFloatingActionButton:
+        icon : 'delete-circle-outline'
+        theme_text_color : 'Error'
+        on_release: root.deleting_cat()
+
+#:import ButtonBehavior kivy.uix.behaviors
+#:import Image kivy.uix.image
+<NomineeView@BoxLayout>:
+    orientation: 'vertical'
+    halign : 'center'
+    pos_hint : {'center_x' : 0.5}
+    spacing : 5
+    padding : 5
+    size_hint_y: None
+    height : self.minimum_height
+
+    MDRelativeLayout:
+        size_hint : None,None
+        size : 150,150
+        Circle:
+            radius : [50,50]
+            size: 145,145
+            FitImage:
+                id : nominee_pic
+                source : 'asserts/select_image.jpg'
+                radius : [50,50]
+                size : 145,145
+        MDIconButton:
+            id : image_icon_button
+            icon : 'file-image-plus-outline'
+            theme_text_color : 'Custom'
+            text_color : 0.129, 0.588, 0.953, 1
+            on_release : root.click_pic()
+
+
+    GridLayout:
+        cols : 3
+        size_hint_y : None
+        height : self.minimum_height
+        padding : 10
+        spacing : 10
+
+        MDTextField:
+            id : nominee_name
+            hint_text : 'Candidate Name'
+            mode : 'line'
+            icon_right : 'account-edit'
+
+        MDTextField:
+            id : nominee_age
+            hint_text : 'Candidate age'
+            mode : 'line'
+            input_filter : 'int'
+            icon_right : 'baby_face'
+        MDTextField:
+            id : nominee_grade
+            hint_text : 'Grade'
+            mode : 'line'
+            icon_right : 'school'
+
+        MDTextField:
+            id : nominee_residence
+            hint_text : 'Residence'
+            mode : 'line'
+            icon_right : 'home-circle-outline'
+
+        MDTextField:
+            id: nominee_hometown
+            hint_text : 'Hometown'
+            mode: 'line'
+            icon_right : 'home-group'
+
+        MDTextField:
+            id: nominee_aim
+            hint_text : 'Aim'
+            mode : 'line'
+            icon_right : 'head-question'
+
+        MDTextField:
+            id : nominee_motto
+            hint_text : 'Motto'
+            mode : 'line'
+            icon_right : 'hand-peace'
+
+        MDTextField:
+            id: nominee_rfid
+            hint_text : 'RFID number'
+            mode : 'line'
+            icon_right : 'account-credit-card'
+    MDFloatingActionButton:
+        padding : [400,10,10,10]
+        icon : 'check'  
+        on_release : root.register_nominee()
+
+    
+<Circle@MDCard>:
+    size_hint : None,None
+    elevation : 1
+    pos_hint : {'center_x' : 0.5, 'center_y' : 0.5}
+    

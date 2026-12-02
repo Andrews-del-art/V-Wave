@@ -1,0 +1,92 @@
+<CandidateVotingCard>:
+    size_hint_y: None
+    height: '200dp'
+    elevation: 2
+    radius: 10
+    md_bg_color: [1, 1, 1, 1] if not self.is_selected else [0.8, 0.9, 1, 1]
+    
+    # Add ripple effect on touch
+    ripple_behavior: True
+    on_press: self.select_candidate()
+    
+    # Selection border
+    canvas.before:
+        Color:
+            rgba: [0.2, 0.4, 0.8, 1] if self.is_selected else [0, 0, 0, 0]
+        Line:
+            width: 3
+            rounded_rectangle: (self.x, self.y, self.width, self.height, 10, 10, 10, 10)
+    
+    BoxLayout:
+        padding: 5
+        spacing: 10
+        
+        # Candidate Image
+        BoxLayout:
+            size_hint_y: 0.6
+
+            MDCard:
+                elevation : 1.5  
+                size_hint : None,None
+                size : '180dp','180dp'
+                FitImage:
+                    source: root.candidate_image if root.candidate_image else 'asserts/default_candidate.png'
+                    size_hint: None,None
+                    size: '180dp', '180dp'
+                    pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+                    radius: [40]
+                    
+                    # Fallback for missing images
+                    canvas.before:
+                        Color:
+                            rgba: [0.9, 0.9, 0.9, 1]
+                        RoundedRectangle:
+                            size: self.size
+                            pos: self.pos
+                            radius: [40]
+            
+        # Candidate Info
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint_y: 0.3
+            spacing: 5
+            
+            MDLabel:
+                text: root.candidate_name
+                font_style: "Subtitle1"
+                theme_text_color: "Custom"
+                text_color: [0.1, 0.1, 0.1, 1]
+                halign: 'center'
+                bold: True
+                size_hint_y: 0.6
+                text_size: self.width, None
+                
+            MDLabel:
+                text: f"Age: {root.candidate_age}"
+                font_style: "Caption"
+                theme_text_color: "Custom"
+                text_color: [0.4, 0.4, 0.4, 1]
+                halign: 'center'
+                size_hint_y: 0.4
+        
+        # Selection indicator
+        BoxLayout:
+            size_hint_y: None
+            height: '30dp'
+            
+            MDIcon:
+                icon: 'check-circle' if root.is_selected else 'circle-outline'
+                theme_icon_color: 'Custom'
+                icon_color: [0.1, 0.7, 0.1, 1] if root.is_selected else [0.7, 0.7, 0.7, 1]
+                size_hint: None, None
+                size: '24dp', '24dp'
+                pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+                
+            MDLabel:
+                text: "SELECTED" if root.is_selected else "TAP TO SELECT"
+                font_style: "Caption"
+                theme_text_color: "Custom"
+                text_color: [0.1, 0.7, 0.1, 1] if root.is_selected else [0.7, 0.7, 0.7, 1]
+                halign: 'center'
+                bold: True if root.is_selected else False
+

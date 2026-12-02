@@ -1,0 +1,44 @@
+<ResultsScreen>:
+    MDTopAppBar:
+        title: 'Admin Portal'
+        right_action_items: [['menu-down', lambda x: root.open_dropdown(x)]]
+        left_action_items : [['exit',lambda x : root.switch_screen()]]
+        pos_hint: {'top': 1}
+        
+    MDCard:
+        elevation: 2
+        pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+        size_hint: 0.95, 0.85
+        
+        MDBoxLayout:
+            orientation: 'vertical'
+            padding: 10
+            spacing: 10
+            
+            MDCard:
+                elevation: 1
+                size_hint_y: None
+                height: dp(50)
+                
+                MDLabel:
+                    id: switch_cat
+                    text: root.current_category if root.current_category else "Select Category"
+                    halign: "center"
+                    theme_text_color: "Primary"
+
+            ScrollView:
+                MDBoxLayout:
+                    orientation: 'vertical'
+                    spacing: 20
+                    padding: 10
+                    adaptive_height: True
+
+                    AKBarChart:
+                        id: barchart
+                        size_hint_y: None
+                        height : dp(350)
+                        x_values: [1,2,3]
+                        y_values: [1,2,3]
+                        x_labels: ["Loading...",'Loading','loding..']
+                        anim: True
+                        labels: True

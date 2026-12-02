@@ -1,0 +1,117 @@
+<CandidateEdit@BoxLayout>:
+    orientation : 'horizontal'
+    padding : 10
+    spacing : 10
+    halign:'middle'
+    valign:'center'
+
+
+    ScrollView:
+        id : scroll
+        BoxLayout:
+
+            id : edit_nominee_interface
+            orientation : 'vertical'
+            spacing : 40
+            padding : 10
+            size_hint_y : None
+            height : self.minimum_height
+
+            MDRelativeLayout:
+                size_hint : None,None
+                size : 150,150
+                Circle:
+                    radius : [50,50]
+                    size: 145,145
+                    FitImage:
+                        id : candidate_image
+                        source : root.edit_image
+                        radius : [50,50]
+                        size : 145,145
+                MDIconButton:
+                    id : image_icon_button
+                    icon : 'file-image-plus-outline'
+                    theme_text_color : 'Custom'
+                    text_color : 0.129, 0.588, 0.953, 1
+                    on_release : root.change_pic()
+
+            MDTextField:
+                id : candidate_name
+                text : root.cand_name
+                theme_text_color : 'Custom'
+                mode : 'line'
+                icon_right : 'account-edit'
+
+            MDTextField:
+                id : candidate_age
+                text : root.cand_age
+                mode : 'line'
+                icon_right : 'baby_face'
+                theme_text_color : 'Custom'
+                input_filter : 'int'
+                text_color : 0.129, 0.588, 0.953, 1
+
+
+            MDTextField:
+                id : candidate_grade
+                text : root.cand_grade
+                mode : 'line'
+                icon_right : 'school'
+                text_color : 0.129, 0.588, 0.953, 1
+
+            MDTextField:
+                id : candidate_residence
+                text : root.cand_residence
+                mode : 'line'
+                icon_right : 'home-circle-outline'
+                theme_text_color : 'Custom'
+                text_color : 0.129, 0.588, 0.953, 1
+
+            MDTextField:
+                id: candidate_hometown
+                text : root.cand_hometown
+                mode: 'line'
+                icon_right : 'home-group'
+                theme_text_color : 'Custom'
+                text_color : 0.129, 0.588, 0.953, 1
+
+            MDTextField:
+                id: candidate_aim
+                text : root.cand_aim
+                mode : 'line'
+                icon_right : 'head-question'
+                theme_text_color : 'Custom'
+                text_color : 0.129, 0.588, 0.953, 1
+
+            MDTextField:
+                id : candidate_motto
+                text : root.cand_motto
+                mode : 'line'
+                icon_right : 'hand-peace'
+                text_color : 0.129, 0.588, 0.953, 1
+
+            MDTextField:
+                id: candidate_rfid
+                text : root.cand_rfid_number
+                mode : 'line'
+                icon_right : 'account-credit-card'
+                theme_text_color : 'Custom'
+                text_color : 0.129, 0.588, 0.953, 1
+
+            MDRectangleFlatIconButton:
+                id : dropdown_button
+                icon: root.icon
+                text : root.category_text
+                on_release: root.open_dropdown()
+
+            
+            MDFloatingActionButton:
+                padding : [400,10,10,10]
+                icon : 'check'  
+                on_release: root.dispatch('on_edit_info')
+
+    
+<Circle@MDCard>:
+    size_hint : None,None
+    elevation : 1
+    pos_hint : {'center_x' : 0.5, 'center_y' : 0.5}

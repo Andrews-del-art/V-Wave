@@ -1,0 +1,55 @@
+<Screen>:
+    name: 'admin'
+    BoxLayout:
+        orientation: 'vertical'
+
+        Label:
+            text: 'Admin Portal'
+            font_size: '24sp'
+
+        TextInput:
+            id: vote_address
+            hint_text: 'Enter Voting address... '
+
+        BoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: None
+            height: '40dp'
+            
+            TextInput:
+                id: category_input
+                hint_text: 'Enter category name'
+            
+            Button:
+                text: 'Add Category'
+                on_press: root.add_category()
+
+        Label:
+            text: 'Categories:'
+            font_size: '18sp'
+            
+        RecycleView:
+            id: category_list
+            viewclass: 'Label'
+            
+            RecycleBoxLayout:
+                orientation: 'vertical'
+                size_hint_y: None
+                height: self.minimum_height
+            
+        Label:
+            text: 'Nominee Details'
+            font_size: '18sp'
+            
+        BoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: None
+            height: '40dp'
+            
+            TextInput:
+                id: nominee_name
+                hint_text: 'Nominee Name'
+            
+            Button:
+                text: 'Add Nominee'
+                on_press: root.add_nominee()

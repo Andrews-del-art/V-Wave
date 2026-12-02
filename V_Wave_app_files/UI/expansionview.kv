@@ -1,0 +1,73 @@
+<ExpansionView@BoxLayout>:
+    padding: dp(5)
+    spacing: dp(35)
+    size_hint_y: None
+    adaptive_height : True
+    
+    # Image section
+    MDCard:
+        elevation: 2
+        #md_bg_color: app.theme_cls.surfaceColor
+        
+        FitImage:
+            source: root.image if root.image else 'assets/default_avatar.png'
+            radius: [10,]
+    
+    # Information section
+    ScrollView:
+        adaptive_height : True
+        
+        MDCard:
+            orientation: 'vertical'
+            spacing: dp(10)
+            padding : dp(10)
+            elevation : 5
+            
+            MDLabel:
+                text: f"Name: {root.name}"
+                theme_text_color: "Primary"
+                adaptive_height: True
+                
+            MDLabel:
+                text: f"Age: {root.age}"
+                theme_text_color: "Secondary"
+                font_style: "Body1"
+                adaptive_height: True
+                
+            MDLabel:
+                text: f"Grade: {root.grade}"
+                theme_text_color: "Primary"
+                font_style: "Body1"
+                adaptive_height: True
+                
+            MDLabel:
+                text: f"Hometown: {root.hometown}"
+                theme_text_color: "Secondary"
+                font_style: "Body1"
+                adaptive_height: True
+                
+            MDLabel:
+                text: f"Residence: {root.residence}"
+                theme_text_color: "Secondary"
+                font_style: "Body1"
+                adaptive_height: True
+                
+            MDLabel:
+                text: f"Aim: {root.aim}"
+                theme_text_color: "Secondary"
+                font_style: "Body1"
+                adaptive_height: True
+                text_size: self.width, None
+                
+            MDLabel:
+                text: f"Motto: {root.motto}"
+                theme_text_color: "Secondary"
+                font_style: "Body1"
+                adaptive_height: True
+                text_size: self.width, None
+                
+            MDLabel:
+                text: f"RFID: {root.rfid}"
+                theme_text_color: "Secondary"
+                font_style: "Body1"
+                adaptive_height: True
