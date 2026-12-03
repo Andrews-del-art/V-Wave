@@ -1,3 +1,37 @@
+# V-WAVE
+
+**A Digital Voting Management System**
+
+V-WAVE is a digital voting application designed to support the management of school elections.
+
+## Features
+
+- Candidate registration and management
+- Voter interface
+- Administrative dashboard
+- Election results management
+- Database integration
+- Hardware integration using RFID and Arduino
+
+## Technologies Used
+
+- Python
+- Kivy
+- SQLite
+- Arduino / C++
+
+## Project Structure
+
+- `UI/` – Application interface files
+- `database/` – Database-related code
+- `db/` – Database management modules
+- `main.py` – Main application entry point
+- `mainhardwarecode/` – Arduino hardware code
+
+## Status
+
+Developed as a school election management project.
+
 # VWaveAppFiles app
 
 ## Run the app
